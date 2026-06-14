@@ -1,0 +1,26 @@
+.home-shell {
+  display: grid;
+  min-height: 100%;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #18212f;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+p {
+  margin: 8px 0 24px;
+  color: #607080;
+}
+
+ion-button {
+  --background: #1f7a5c;
+  --background-hover: #19684e;
+  --border-radius: 8px;
+}

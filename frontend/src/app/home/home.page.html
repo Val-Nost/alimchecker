@@ -1,0 +1,25 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Alimchecker</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Alimchecker</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="home-shell">
+    <h1>Connecté</h1>
+    <p>
+      Session active
+      @if (user(); as currentUser) {
+        pour {{ currentUser.username }}
+      }
+    </p>
+
+    <ion-button (click)="logout()">Se déconnecter</ion-button>
+  </div>
+</ion-content>

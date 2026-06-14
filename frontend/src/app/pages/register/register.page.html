@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true" class="register-page">
+  <main class="register-shell">
+    <section class="register-panel">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>Créer un compte</h1>
+          <p>Inscris-toi pour commencer à suivre tes repas.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ion-item>
+          <ion-label position="stacked">Pseudo</ion-label>
+          <ion-input
+            autocomplete="nickname"
+            formControlName="username"
+            type="text"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input
+            autocomplete="email"
+            formControlName="email"
+            inputmode="email"
+            type="email"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Mot de passe</ion-label>
+          <ion-input
+            autocomplete="new-password"
+            formControlName="password"
+            type="password"
+          ></ion-input>
+        </ion-item>
+
+        @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+          <ion-note color="medium">Le mot de passe doit contenir au moins 8 caractères.</ion-note>
+        }
+
+        @if (errorMessage) {
+          <ion-note color="danger">{{ errorMessage }}</ion-note>
+        }
+
+        <ion-button expand="block" type="submit" [disabled]="loading">
+          @if (loading) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Créer le compte
+          }
+        </ion-button>
+      </form>
+
+      <p class="switch-link">
+        Déjà inscrit ?
+        <a routerLink="/login">Se connecter</a>
+      </p>
+    </section>
+  </main>
+</ion-content>
