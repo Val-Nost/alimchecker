@@ -1,7 +1,7 @@
 package fr.limayrac.alimchecker.service;
 
 import fr.limayrac.alimchecker.domain.AppUser;
-import fr.limayrac.alimchecker.repository.*;
+import fr.limayrac.alimchecker.dao.*;
 import fr.limayrac.alimchecker.security.JwtService;
 import fr.limayrac.alimchecker.web.dto.AuthDtos;
 import lombok.RequiredArgsConstructor;
@@ -14,16 +14,16 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 @RequiredArgsConstructor
 public class AuthService {
-    private final AppUserRepository users;
-    private final MealPlanRepository mealPlans;
-    private final MealRepository meals;
-    private final WasteRecordRepository wasteRecords;
-    private final ShoppingListRepository shoppingLists;
-    private final PreparedMealRepository preparedMeals;
-    private final RecipeRepository recipes;
-    private final StockItemRepository stockItems;
-    private final NutritionGoalRepository nutritionGoals;
-    private final ProductRepository products;
+    private final IAppUserDao users;
+    private final IMealPlanDao mealPlans;
+    private final IMealDao meals;
+    private final IWasteRecordDao wasteRecords;
+    private final IShoppingListDao shoppingLists;
+    private final IPreparedMealDao preparedMeals;
+    private final IRecipeDao recipes;
+    private final IStockItemDao stockItems;
+    private final INutritionGoalDao nutritionGoals;
+    private final IProductDao products;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
@@ -37,7 +37,7 @@ public class AuthService {
         user.setEmail(email);
         user.setUsername(request.username().trim());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
-        users.save(user);
+        users.saveOrUpdate(user);
         return new AuthDtos.AuthResponse(jwtService.createToken(user), toResponse(user));
     }
 
@@ -63,7 +63,7 @@ public class AuthService {
         user.setDietType(request.dietType());
         user.setAllergies(request.allergies());
         user.setIntolerances(request.intolerances());
-        return toResponse(users.save(user));
+        return toResponse(users.saveOrUpdate(user));
     }
 
     public AuthDtos.UserResponse toResponse(AppUser user) {

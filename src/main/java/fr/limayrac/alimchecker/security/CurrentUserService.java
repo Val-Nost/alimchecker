@@ -1,7 +1,7 @@
 package fr.limayrac.alimchecker.security;
 
 import fr.limayrac.alimchecker.domain.AppUser;
-import fr.limayrac.alimchecker.repository.AppUserRepository;
+import fr.limayrac.alimchecker.dao.IAppUserDao;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -12,7 +12,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class CurrentUserService {
-    private final AppUserRepository users;
+    private final IAppUserDao users;
 
     public AppUser getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

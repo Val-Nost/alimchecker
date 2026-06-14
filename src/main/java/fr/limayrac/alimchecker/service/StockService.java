@@ -3,7 +3,7 @@ package fr.limayrac.alimchecker.service;
 import fr.limayrac.alimchecker.domain.AppUser;
 import fr.limayrac.alimchecker.domain.Product;
 import fr.limayrac.alimchecker.domain.StockItem;
-import fr.limayrac.alimchecker.repository.StockItemRepository;
+import fr.limayrac.alimchecker.dao.IStockItemDao;
 import fr.limayrac.alimchecker.web.dto.StockDtos;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,7 +19,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class StockService {
-    private final StockItemRepository stockItems;
+    private final IStockItemDao stockItems;
 
     public List<StockDtos.StockItemResponse> list(AppUser owner, String search) {
         List<StockItem> items = search == null || search.isBlank()
@@ -41,7 +41,7 @@ public class StockService {
         item.setOwner(owner);
         item.setProduct(product);
         applyStock(item, request);
-        return toResponse(stockItems.save(item));
+        return toResponse(stockItems.saveOrUpdate(item));
     }
 
     @Transactional

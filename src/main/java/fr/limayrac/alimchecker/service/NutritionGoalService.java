@@ -6,7 +6,7 @@ import fr.limayrac.alimchecker.domain.enums.ActivityLevel;
 import fr.limayrac.alimchecker.domain.enums.GoalMode;
 import fr.limayrac.alimchecker.domain.enums.GoalType;
 import fr.limayrac.alimchecker.domain.enums.Sex;
-import fr.limayrac.alimchecker.repository.NutritionGoalRepository;
+import fr.limayrac.alimchecker.dao.INutritionGoalDao;
 import fr.limayrac.alimchecker.web.dto.NutritionGoalDtos;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,7 +21,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class NutritionGoalService {
-    private final NutritionGoalRepository goals;
+    private final INutritionGoalDao goals;
 
     public List<NutritionGoalDtos.NutritionGoalResponse> history(AppUser owner) {
         return goals.findByOwnerOrderByActiveFromDesc(owner).stream().map(this::toResponse).toList();
@@ -44,7 +44,7 @@ public class NutritionGoalService {
             goal.setCarbsG(request.carbsG());
             goal.setFatsG(request.fatsG());
         }
-        return toResponse(goals.save(goal));
+        return toResponse(goals.saveOrUpdate(goal));
     }
 
     private void applyAutomatic(AppUser owner, NutritionGoal goal, GoalType goalType) {

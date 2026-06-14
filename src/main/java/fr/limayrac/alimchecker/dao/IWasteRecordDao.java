@@ -1,13 +1,13 @@
-package fr.limayrac.alimchecker.repository;
+package fr.limayrac.alimchecker.dao;
 
 import fr.limayrac.alimchecker.domain.AppUser;
 import fr.limayrac.alimchecker.domain.WasteRecord;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.UUID;
 
-public interface WasteRecordRepository extends JpaRepository<WasteRecord, UUID> {
+public interface IWasteRecordDao extends IAbstractDao<WasteRecord, UUID> {
     List<WasteRecord> findByOwner(AppUser owner);
+
     void deleteByOwner(AppUser owner);
 }

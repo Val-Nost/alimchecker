@@ -4,9 +4,9 @@ import fr.limayrac.alimchecker.domain.AppUser;
 import fr.limayrac.alimchecker.domain.MealPlan;
 import fr.limayrac.alimchecker.domain.PreparedMeal;
 import fr.limayrac.alimchecker.domain.Recipe;
-import fr.limayrac.alimchecker.repository.MealPlanRepository;
-import fr.limayrac.alimchecker.repository.PreparedMealRepository;
-import fr.limayrac.alimchecker.repository.RecipeRepository;
+import fr.limayrac.alimchecker.dao.IMealPlanDao;
+import fr.limayrac.alimchecker.dao.IPreparedMealDao;
+import fr.limayrac.alimchecker.dao.IRecipeDao;
 import fr.limayrac.alimchecker.web.dto.MealPlanDtos;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,9 +21,9 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class MealPlanService {
-    private final MealPlanRepository mealPlans;
-    private final RecipeRepository recipes;
-    private final PreparedMealRepository preparedMeals;
+    private final IMealPlanDao mealPlans;
+    private final IRecipeDao recipes;
+    private final IPreparedMealDao preparedMeals;
 
     @Transactional(readOnly = true)
     public List<MealPlanDtos.MealPlanResponse> list(AppUser owner, LocalDate start, LocalDate end) {
@@ -36,7 +36,7 @@ public class MealPlanService {
         MealPlan plan = new MealPlan();
         plan.setOwner(owner);
         apply(plan, owner, request);
-        return toResponse(mealPlans.save(plan));
+        return toResponse(mealPlans.saveOrUpdate(plan));
     }
 
     private void apply(MealPlan plan, AppUser owner, MealPlanDtos.MealPlanRequest request) {

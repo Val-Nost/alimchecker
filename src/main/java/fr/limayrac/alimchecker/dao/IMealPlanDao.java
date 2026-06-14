@@ -1,14 +1,14 @@
-package fr.limayrac.alimchecker.repository;
+package fr.limayrac.alimchecker.dao;
 
 import fr.limayrac.alimchecker.domain.AppUser;
 import fr.limayrac.alimchecker.domain.MealPlan;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-public interface MealPlanRepository extends JpaRepository<MealPlan, UUID> {
+public interface IMealPlanDao extends IAbstractDao<MealPlan, UUID> {
     List<MealPlan> findByOwnerAndPlannedDateBetweenOrderByPlannedDateAsc(AppUser owner, LocalDate start, LocalDate end);
+
     void deleteByOwner(AppUser owner);
 }

@@ -2,10 +2,10 @@ package fr.limayrac.alimchecker.service;
 
 import fr.limayrac.alimchecker.domain.*;
 import fr.limayrac.alimchecker.domain.enums.PreparedMealLocation;
-import fr.limayrac.alimchecker.repository.PreparedMealRepository;
-import fr.limayrac.alimchecker.repository.ProductRepository;
-import fr.limayrac.alimchecker.repository.RecipeRepository;
-import fr.limayrac.alimchecker.repository.StockItemRepository;
+import fr.limayrac.alimchecker.dao.IPreparedMealDao;
+import fr.limayrac.alimchecker.dao.IProductDao;
+import fr.limayrac.alimchecker.dao.IRecipeDao;
+import fr.limayrac.alimchecker.dao.IStockItemDao;
 import fr.limayrac.alimchecker.web.dto.PreparedMealDtos;
 import fr.limayrac.alimchecker.web.dto.RecipeDtos;
 import lombok.RequiredArgsConstructor;
@@ -26,10 +26,10 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class RecipeService {
-    private final RecipeRepository recipes;
-    private final ProductRepository products;
-    private final StockItemRepository stockItems;
-    private final PreparedMealRepository preparedMeals;
+    private final IRecipeDao recipes;
+    private final IProductDao products;
+    private final IStockItemDao stockItems;
+    private final IPreparedMealDao preparedMeals;
 
     @Transactional(readOnly = true)
     public List<RecipeDtos.RecipeResponse> list(AppUser owner) {
@@ -46,7 +46,7 @@ public class RecipeService {
         Recipe recipe = new Recipe();
         recipe.setOwner(owner);
         applyRecipe(recipe, owner, request);
-        return toResponse(recipes.save(recipe));
+        return toResponse(recipes.saveOrUpdate(recipe));
     }
 
     @Transactional
@@ -81,7 +81,7 @@ public class RecipeService {
             clone.setPosition(ingredient.getPosition());
             copy.getIngredients().add(clone);
         }
-        return toResponse(recipes.save(copy));
+        return toResponse(recipes.saveOrUpdate(copy));
     }
 
     @Transactional
@@ -138,7 +138,7 @@ public class RecipeService {
         meal.setRemainingPortions(request.portionsPrepared());
         meal.setLocation(request.location() == null ? PreparedMealLocation.FRIDGE : request.location());
         meal.setConsumeByDate(preparedDate.plusDays(shortestPreparedShelfLife(recipe)));
-        return toPreparedMealResponse(preparedMeals.save(meal));
+        return toPreparedMealResponse(preparedMeals.saveOrUpdate(meal));
     }
 
     private Recipe getOwned(AppUser owner, UUID id) {

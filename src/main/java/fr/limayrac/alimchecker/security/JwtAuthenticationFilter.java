@@ -1,6 +1,6 @@
 package fr.limayrac.alimchecker.security;
 
-import fr.limayrac.alimchecker.repository.AppUserRepository;
+import fr.limayrac.alimchecker.dao.IAppUserDao;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,7 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
-    private final AppUserRepository users;
+    private final IAppUserDao users;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

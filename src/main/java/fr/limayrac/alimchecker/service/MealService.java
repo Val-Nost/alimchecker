@@ -3,10 +3,10 @@ package fr.limayrac.alimchecker.service;
 import fr.limayrac.alimchecker.domain.AppUser;
 import fr.limayrac.alimchecker.domain.Meal;
 import fr.limayrac.alimchecker.domain.MealItem;
-import fr.limayrac.alimchecker.repository.PreparedMealRepository;
-import fr.limayrac.alimchecker.repository.ProductRepository;
-import fr.limayrac.alimchecker.repository.MealRepository;
-import fr.limayrac.alimchecker.repository.RecipeRepository;
+import fr.limayrac.alimchecker.dao.IPreparedMealDao;
+import fr.limayrac.alimchecker.dao.IProductDao;
+import fr.limayrac.alimchecker.dao.IMealDao;
+import fr.limayrac.alimchecker.dao.IRecipeDao;
 import fr.limayrac.alimchecker.web.dto.MealDtos;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,10 +23,10 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class MealService {
-    private final MealRepository meals;
-    private final ProductRepository products;
-    private final RecipeRepository recipes;
-    private final PreparedMealRepository preparedMeals;
+    private final IMealDao meals;
+    private final IProductDao products;
+    private final IRecipeDao recipes;
+    private final IPreparedMealDao preparedMeals;
 
     @Transactional(readOnly = true)
     public List<MealDtos.MealResponse> list(AppUser owner, LocalDate start, LocalDate end) {
@@ -65,7 +65,7 @@ public class MealService {
             }
         }
         recalculateTotals(meal);
-        return toResponse(meals.save(meal));
+        return toResponse(meals.saveOrUpdate(meal));
     }
 
     @Transactional(readOnly = true)

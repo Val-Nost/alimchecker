@@ -3,8 +3,8 @@ package fr.limayrac.alimchecker.service;
 import fr.limayrac.alimchecker.domain.AppUser;
 import fr.limayrac.alimchecker.domain.PreparedMeal;
 import fr.limayrac.alimchecker.domain.WasteRecord;
-import fr.limayrac.alimchecker.repository.PreparedMealRepository;
-import fr.limayrac.alimchecker.repository.WasteRecordRepository;
+import fr.limayrac.alimchecker.dao.IPreparedMealDao;
+import fr.limayrac.alimchecker.dao.IWasteRecordDao;
 import fr.limayrac.alimchecker.web.dto.PreparedMealDtos;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,8 +20,8 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class PreparedMealService {
-    private final PreparedMealRepository preparedMeals;
-    private final WasteRecordRepository wasteRecords;
+    private final IPreparedMealDao preparedMeals;
+    private final IWasteRecordDao wasteRecords;
     private final RecipeService recipeService;
 
     @Transactional(readOnly = true)
@@ -48,7 +48,7 @@ public class PreparedMealService {
         waste.setWasteDate(LocalDate.now());
         waste.setQuantity(BigDecimal.ONE);
         waste.setReason(reason);
-        wasteRecords.save(waste);
+        wasteRecords.saveOrUpdate(waste);
         return recipeService.toPreparedMealResponse(meal);
     }
 
