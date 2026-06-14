@@ -1,27 +1,26 @@
-#container {
+.home-shell {
+  display: grid;
+  min-height: 100%;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
+h1 {
   margin: 0;
+  color: #18212f;
+  font-size: 28px;
+  font-weight: 700;
 }
 
-#container a {
-  text-decoration: none;
+p {
+  margin: 8px 0 24px;
+  color: #607080;
+}
+
+ion-button {
+  --background: #1f7a5c;
+  --background-hover: #19684e;
+  --border-radius: 8px;
 }

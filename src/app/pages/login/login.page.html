@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <main class="login-shell">
+    <section class="login-panel">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>Alimchecker</h1>
+          <p>Connecte-toi pour suivre ton alimentation.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input
+            autocomplete="email"
+            formControlName="email"
+            inputmode="email"
+            type="email"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Mot de passe</ion-label>
+          <ion-input
+            autocomplete="current-password"
+            formControlName="password"
+            type="password"
+          ></ion-input>
+        </ion-item>
+
+        @if (errorMessage) {
+          <ion-note color="danger">{{ errorMessage }}</ion-note>
+        }
+
+        <ion-button expand="block" type="submit" [disabled]="loading">
+          @if (loading) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Se connecter
+          }
+        </ion-button>
+      </form>
+
+      <p class="switch-link">
+        Pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+    </section>
+  </main>
+</ion-content>
